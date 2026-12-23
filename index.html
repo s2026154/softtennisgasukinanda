@@ -1,0 +1,1198 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDoリスト</title>
+
+  <style>
+    /* ページ全体 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 85px 14px 30px;
+      background: #e0f7fa;
+      font-family: sans-serif;
+      color: #333;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #80cbc4;
+      outline-offset: 2px;
+    }
+
+    /* 音量パネル */
+    .sound-panel {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #0002;
+    }
+
+    .sound-panel label {
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    #volume {
+      width: 85px;
+      accent-color: #26a69a;
+      cursor: pointer;
+    }
+
+    #volume-value {
+      min-width: 32px;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    #mute-button {
+      padding: 7px 9px;
+      background: #eee;
+      font-size: 12px;
+    }
+
+    /* アプリ本体 */
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 22px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px #0001;
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      color: #00897b;
+      text-align: center;
+    }
+
+    /* 入力エリア */
+    .form-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-area label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    .form-area input,
+    .form-area select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .main-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .main-input-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #add-button {
+      padding: 10px 17px;
+      background: #26a69a;
+      color: white;
+      white-space: nowrap;
+    }
+
+    #add-button:hover {
+      background: #00897b;
+    }
+
+    .form-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* 件数表示 */
+    #todo-count {
+      margin: 20px 0 12px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* 表示切り替え */
+    .filter-area {
+      display: flex;
+      gap: 7px;
+      margin: 15px 0;
+    }
+
+    .filter-button {
+      flex: 1;
+      min-height: 40px;
+      padding: 8px 5px;
+      background: #eeeeee;
+      color: #555;
+      font-size: 13px;
+    }
+
+    .filter-button.active {
+      background: #26a69a;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* タスク一覧 */
+    #todo-list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .todo-item {
+      padding: 13px 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .todo-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .todo-main input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      accent-color: #26a69a;
+      cursor: pointer;
+    }
+
+    .todo-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .todo-text {
+      display: block;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+
+    .completed {
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .overdue {
+      color: #e53935;
+      font-weight: bold;
+    }
+
+    /* タスク情報 */
+    .todo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: #f1f1f1;
+      color: #555;
+    }
+
+    .priority-high {
+      background: #ffebee;
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .priority-medium {
+      background: #fff3e0;
+      color: #e65100;
+      font-weight: bold;
+    }
+
+    .priority-low {
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .deadline-overdue {
+      background: #ffebee;
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    /* 操作ボタン */
+    .todo-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      margin-left: 29px;
+    }
+
+    .edit-button,
+    .delete-button {
+      padding: 7px 11px;
+      color: white;
+      font-size: 12px;
+    }
+
+    .edit-button {
+      background: #42a5f5;
+    }
+
+    .edit-button:hover {
+      background: #1e88e5;
+    }
+
+    .delete-button {
+      background: #ef5350;
+    }
+
+    .delete-button:hover {
+      background: #d32f2f;
+    }
+
+    /* 編集エリア */
+    .edit-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 29px;
+    }
+
+    .edit-area input,
+    .edit-area select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .edit-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .save-button,
+    .cancel-button {
+      flex: 1;
+      min-height: 38px;
+      color: white;
+    }
+
+    .save-button {
+      background: #26a69a;
+    }
+
+    .cancel-button {
+      background: #888;
+    }
+
+    /* 空のときの表示 */
+    #empty-message {
+      padding: 22px 5px;
+      color: #999;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* スマートフォン対応 */
+    @media (max-width: 420px) {
+      .sound-panel {
+        gap: 5px;
+        padding: 8px;
+      }
+
+      #volume {
+        width: 60px;
+      }
+
+      .container {
+        padding: 17px;
+      }
+
+      .filter-button {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 音量設定 -->
+  <div class="sound-panel">
+    <label for="volume">🔊 音量</label>
+    <input
+      type="range"
+      id="volume"
+      min="0"
+      max="100"
+      value="60"
+      aria-label="効果音の音量"
+    >
+    <span id="volume-value">60%</span>
+    <button id="mute-button" type="button" aria-pressed="false">
+      🔊 消音
+    </button>
+  </div>
+
+  <!-- ToDoアプリ -->
+  <main class="container">
+    <h1>📝 ToDoリスト</h1>
+
+    <!-- タスク追加フォーム -->
+    <section class="form-area" aria-label="タスクの追加">
+
+      <div>
+        <label for="todo-input">やること</label>
+        <div class="main-input-row">
+          <input
+            type="text"
+            id="todo-input"
+            placeholder="やることを入力"
+            maxlength="100"
+            autocomplete="off"
+          >
+          <button id="add-button" type="button">追加</button>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <div>
+          <label for="priority-input">優先度</label>
+          <select id="priority-input">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="category-input">カテゴリー</label>
+          <select id="category-input">
+            <option value="学校">学校</option>
+            <option value="勉強">勉強</option>
+            <option value="部活">部活</option>
+            <option value="プライベート">プライベート</option>
+            <option value="その他" selected>その他</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="deadline-input">期限（任意）</label>
+        <input type="date" id="deadline-input">
+      </div>
+
+    </section>
+
+    <!-- 件数 -->
+    <p id="todo-count" hidden aria-live="polite"></p>
+
+    <!-- 表示切り替え -->
+    <div class="filter-area" role="group" aria-label="タスクの表示切り替え">
+      <button
+        class="filter-button active"
+        type="button"
+        data-filter="all"
+        aria-pressed="true"
+      >
+        すべて
+      </button>
+
+      <button
+        class="filter-button"
+        type="button"
+        data-filter="unfinished"
+        aria-pressed="false"
+      >
+        未完了
+      </button>
+
+      <button
+        class="filter-button"
+        type="button"
+        data-filter="completed"
+        aria-pressed="false"
+      >
+        完了済み
+      </button>
+    </div>
+
+    <!-- タスク一覧 -->
+    <ul id="todo-list" aria-label="タスク一覧"></ul>
+
+    <p id="empty-message">やることはまだありません！</p>
+
+  </main>
+
+  <script>
+    // =====================================
+    // HTMLの要素を取得
+    // =====================================
+
+    const todoInput = document.getElementById("todo-input");
+    const addButton = document.getElementById("add-button");
+    const priorityInput = document.getElementById("priority-input");
+    const categoryInput = document.getElementById("category-input");
+    const deadlineInput = document.getElementById("deadline-input");
+
+    const todoList = document.getElementById("todo-list");
+    const todoCount = document.getElementById("todo-count");
+    const emptyMessage = document.getElementById("empty-message");
+
+    const volumeSlider = document.getElementById("volume");
+    const volumeValue = document.getElementById("volume-value");
+    const muteButton = document.getElementById("mute-button");
+
+    const filterButtons = document.querySelectorAll(".filter-button");
+
+    // =====================================
+    // 音声の設定
+    // =====================================
+
+    let audioContext = null;
+    let masterGain = null;
+    let isMuted = false;
+    let volume = 0.6;
+
+    // 音声を準備する
+    function prepareAudio() {
+      if (!audioContext) {
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return false;
+
+        audioContext = new AudioContextClass();
+        masterGain = audioContext.createGain();
+
+        masterGain.gain.value = isMuted ? 0 : volume;
+        masterGain.connect(audioContext.destination);
+      }
+
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+
+      return true;
+    }
+
+    // 音量を反映する
+    function updateVolume() {
+      if (masterGain && audioContext) {
+        masterGain.gain.setTargetAtTime(
+          isMuted ? 0 : volume,
+          audioContext.currentTime,
+          0.03
+        );
+      }
+    }
+
+    // 消音ボタンの表示を更新
+    function updateMuteButton() {
+      muteButton.textContent = isMuted ? "🔇 消音中" : "🔊 消音";
+      muteButton.setAttribute("aria-pressed", String(isMuted));
+    }
+
+    // 音量バーを操作したとき
+    volumeSlider.addEventListener("input", () => {
+      volume = Number(volumeSlider.value) / 100;
+      volumeValue.textContent = volumeSlider.value + "%";
+
+      isMuted = volume === 0;
+
+      updateMuteButton();
+      updateVolume();
+    });
+
+    // 消音・消音解除
+    muteButton.addEventListener("click", () => {
+      isMuted = !isMuted;
+
+      if (!isMuted && volume === 0) {
+        volume = 0.6;
+        volumeSlider.value = 60;
+        volumeValue.textContent = "60%";
+      }
+
+      updateMuteButton();
+      updateVolume();
+    });
+
+    // 音を鳴らす共通関数
+    function playTone(frequency, duration, type = "sine", delay = 0) {
+      if (isMuted || volume === 0) return;
+      if (!prepareAudio()) return;
+
+      const oscillator = audioContext.createOscillator();
+      const noteGain = audioContext.createGain();
+
+      const startTime = audioContext.currentTime + delay;
+
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+
+      noteGain.gain.setValueAtTime(0.0001, startTime);
+      noteGain.gain.exponentialRampToValueAtTime(0.25, startTime + 0.02);
+      noteGain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        startTime + duration
+      );
+
+      oscillator.connect(noteGain);
+      noteGain.connect(masterGain);
+
+      oscillator.start(startTime);
+      oscillator.stop(startTime + duration + 0.03);
+    }
+
+    // ボタン音
+    function playButtonSound() {
+      playTone(650, 0.07, "sine");
+    }
+
+    // 文字入力音「ピッ♪」
+    function playTypingSound() {
+      playTone(880, 0.06, "sine");
+    }
+
+    // 完了時のファンファーレ
+    function playVictorySound() {
+      playTone(523, 0.35, "triangle", 0);
+      playTone(659, 0.35, "triangle", 0.18);
+      playTone(784, 0.45, "triangle", 0.36);
+      playTone(1046, 0.9, "triangle", 0.58);
+    }
+
+    // ボタンを押したときに効果音
+    document.addEventListener("pointerdown", (event) => {
+      const button = event.target.closest("button");
+
+      if (button && button.id !== "mute-button") {
+        playButtonSound();
+      }
+    });
+
+    // キーボード操作でもボタン音を鳴らす
+    document.addEventListener("keydown", (event) => {
+      if (
+        (event.key === "Enter" || event.key === " ") &&
+        document.activeElement.tagName === "BUTTON" &&
+        !event.repeat
+      ) {
+        playButtonSound();
+      }
+    });
+
+    // =====================================
+    // タスクデータ
+    // =====================================
+
+    let todos = [];
+
+    // 現在の表示フィルター
+    let currentFilter = "all";
+
+    // 編集中のタスク番号
+    let editingIndex = null;
+
+    // 優先度の一覧
+    const validPriorities = ["high", "medium", "low"];
+
+    // カテゴリーの一覧
+    const validCategories = [
+      "学校",
+      "勉強",
+      "部活",
+      "プライベート",
+      "その他"
+    ];
+
+    // =====================================
+    // 保存と読み込み
+    // =====================================
+
+    // タスクを保存
+    function saveTodos() {
+      try {
+        localStorage.setItem("myTodos", JSON.stringify(todos));
+      } catch (error) {
+        console.warn("タスクを保存できませんでした。", error);
+      }
+    }
+
+    // 古い形式のタスクにも対応して読み込む
+    function loadTodos() {
+      try {
+        const savedTodos = localStorage.getItem("myTodos");
+
+        if (!savedTodos) {
+          todos = [];
+          return;
+        }
+
+        const parsedTodos = JSON.parse(savedTodos);
+
+        if (!Array.isArray(parsedTodos)) {
+          todos = [];
+          return;
+        }
+
+        todos = parsedTodos
+          .filter(todo =>
+            todo &&
+            typeof todo.text === "string"
+          )
+          .map(todo => ({
+            text: todo.text,
+            completed: todo.completed === true,
+
+            // 新しい項目がない古いデータには初期値を設定
+            priority: validPriorities.includes(todo.priority)
+              ? todo.priority
+              : "medium",
+
+            category: validCategories.includes(todo.category)
+              ? todo.category
+              : "その他",
+
+            deadline:
+              typeof todo.deadline === "string" &&
+              /^\d{4}-\d{2}-\d{2}$/.test(todo.deadline)
+                ? todo.deadline
+                : ""
+          }));
+
+      } catch (error) {
+        console.warn("タスクを読み込めませんでした。", error);
+        todos = [];
+      }
+    }
+
+    // =====================================
+    // 日付の処理
+    // =====================================
+
+    // 今日の日付を取得（端末のローカル日付）
+    function getTodayString() {
+      const today = new Date();
+
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    }
+
+    // 日付を見やすい形式にする
+    function formatDate(dateString) {
+      if (!dateString) return "";
+
+      const parts = dateString.split("-");
+      return `${Number(parts[0])}年${Number(parts[1])}月${Number(parts[2])}日`;
+    }
+
+    // 期限切れかどうかを調べる
+    function isOverdue(todo) {
+      return (
+        todo.deadline !== "" &&
+        todo.deadline < getTodayString() &&
+        !todo.completed
+      );
+    }
+
+    // =====================================
+    // タスクの追加
+    // =====================================
+
+    function addTodo() {
+      const text = todoInput.value.trim();
+
+      // 空欄や空白だけの入力は追加しない
+      if (text === "") {
+        todoInput.focus();
+        return;
+      }
+
+      todos.push({
+        text: text,
+        completed: false,
+        priority: priorityInput.value,
+        category: categoryInput.value,
+        deadline: deadlineInput.value
+      });
+
+      todoInput.value = "";
+      deadlineInput.value = "";
+
+      priorityInput.value = "medium";
+      categoryInput.value = "その他";
+
+      saveTodos();
+      renderTodos();
+
+      todoInput.focus();
+    }
+
+    // 追加ボタン
+    addButton.addEventListener("click", addTodo);
+
+    // Enterキーでも追加
+    todoInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        addTodo();
+      }
+    });
+
+    // 入力音
+    todoInput.addEventListener("input", () => {
+      playTypingSound();
+    });
+
+    // =====================================
+    // タスクの削除
+    // =====================================
+
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+
+      if (editingIndex === index) {
+        editingIndex = null;
+      } else if (editingIndex !== null && editingIndex > index) {
+        editingIndex--;
+      }
+
+      saveTodos();
+      renderTodos();
+    }
+
+    // =====================================
+    // タスクの編集
+    // =====================================
+
+    // 編集画面を作る
+    function createEditArea(index) {
+      const todo = todos[index];
+
+      const area = document.createElement("div");
+      area.className = "edit-area";
+
+      // タスク名
+      const textLabel = document.createElement("label");
+      textLabel.textContent = "タスク名";
+
+      const textInput = document.createElement("input");
+      textInput.type = "text";
+      textInput.maxLength = 100;
+      textInput.value = todo.text;
+      textInput.setAttribute("aria-label", "タスク名を編集");
+
+      textLabel.appendChild(textInput);
+
+      // 優先度
+      const priorityLabel = document.createElement("label");
+      priorityLabel.textContent = "優先度";
+
+      const prioritySelect = document.createElement("select");
+      prioritySelect.setAttribute("aria-label", "優先度を編集");
+
+      const priorityOptions = [
+        { value: "high", text: "高" },
+        { value: "medium", text: "中" },
+        { value: "low", text: "低" }
+      ];
+
+      priorityOptions.forEach(option => {
+        const element = document.createElement("option");
+        element.value = option.value;
+        element.textContent = option.text;
+        prioritySelect.appendChild(element);
+      });
+
+      prioritySelect.value = todo.priority;
+      priorityLabel.appendChild(prioritySelect);
+
+      // カテゴリー
+      const categoryLabel = document.createElement("label");
+      categoryLabel.textContent = "カテゴリー";
+
+      const categorySelect = document.createElement("select");
+      categorySelect.setAttribute("aria-label", "カテゴリーを編集");
+
+      validCategories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categorySelect.appendChild(option);
+      });
+
+      categorySelect.value = todo.category;
+      categoryLabel.appendChild(categorySelect);
+
+      // 期限
+      const deadlineLabel = document.createElement("label");
+      deadlineLabel.textContent = "期限（任意）";
+
+      const deadlineInputEdit = document.createElement("input");
+      deadlineInputEdit.type = "date";
+      deadlineInputEdit.value = todo.deadline;
+      deadlineInputEdit.setAttribute("aria-label", "期限を編集");
+
+      deadlineLabel.appendChild(deadlineInputEdit);
+
+      // 保存・キャンセルボタン
+      const buttons = document.createElement("div");
+      buttons.className = "edit-buttons";
+
+      const saveButton = document.createElement("button");
+      saveButton.type = "button";
+      saveButton.className = "save-button";
+      saveButton.textContent = "保存";
+
+      const cancelButton = document.createElement("button");
+      cancelButton.type = "button";
+      cancelButton.className = "cancel-button";
+      cancelButton.textContent = "キャンセル";
+
+      // 保存処理
+      function saveEdit() {
+        const newText = textInput.value.trim();
+
+        if (newText === "") {
+          textInput.setCustomValidity("タスク名を入力してください。");
+          textInput.reportValidity();
+          textInput.focus();
+          return;
+        }
+
+        textInput.setCustomValidity("");
+
+        todos[index] = {
+          ...todos[index],
+          text: newText,
+          priority: prioritySelect.value,
+          category: categorySelect.value,
+          deadline: deadlineInputEdit.value
+        };
+
+        editingIndex = null;
+
+        saveTodos();
+        renderTodos();
+      }
+
+      // 空欄チェックを解除
+      textInput.addEventListener("input", () => {
+        textInput.setCustomValidity("");
+      });
+
+      saveButton.addEventListener("click", saveEdit);
+
+      // Enterキーで保存
+      textInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          saveEdit();
+        }
+
+        if (event.key === "Escape") {
+          editingIndex = null;
+          renderTodos();
+        }
+      });
+
+      // キャンセル
+      cancelButton.addEventListener("click", () => {
+        editingIndex = null;
+        renderTodos();
+      });
+
+      buttons.appendChild(saveButton);
+      buttons.appendChild(cancelButton);
+
+      area.appendChild(textLabel);
+      area.appendChild(priorityLabel);
+      area.appendChild(categoryLabel);
+      area.appendChild(deadlineLabel);
+      area.appendChild(buttons);
+
+      // 編集開始時にタスク名へフォーカス
+      setTimeout(() => textInput.focus(), 0);
+
+      return area;
+    }
+
+    // =====================================
+    // 表示切り替え
+    // =====================================
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+
+        // 選択中のボタンを見た目と属性で示す
+        filterButtons.forEach(item => {
+          const selected = item.dataset.filter === currentFilter;
+
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+
+        editingIndex = null;
+        renderTodos();
+      });
+    });
+
+    // =====================================
+    // タスク一覧の表示
+    // =====================================
+
+    function renderTodos() {
+      todoList.replaceChildren();
+
+      // 未完了件数
+      const unfinishedCount = todos.filter(
+        todo => !todo.completed
+      ).length;
+
+      if (todos.length === 0) {
+        todoCount.hidden = true;
+      } else {
+        todoCount.hidden = false;
+        todoCount.textContent =
+          `残り ${unfinishedCount} 件 / 全 ${todos.length} 件`;
+      }
+
+      // 表示フィルター
+      const visibleTodos = todos
+        .map((todo, index) => ({ todo, index }))
+        .filter(({ todo }) => {
+          if (currentFilter === "unfinished") {
+            return !todo.completed;
+          }
+
+          if (currentFilter === "completed") {
+            return todo.completed;
+          }
+
+          return true;
+        });
+
+      // 表示するタスクがない場合
+      if (visibleTodos.length === 0) {
+        emptyMessage.hidden = false;
+
+        if (todos.length === 0) {
+          emptyMessage.textContent = "やることはまだありません！";
+        } else if (currentFilter === "unfinished") {
+          emptyMessage.textContent = "未完了のタスクはありません！";
+        } else if (currentFilter === "completed") {
+          emptyMessage.textContent = "完了済みのタスクはありません！";
+        } else {
+          emptyMessage.textContent = "表示できるタスクがありません。";
+        }
+      } else {
+        emptyMessage.hidden = true;
+      }
+
+      // 各タスクを作成
+      visibleTodos.forEach(({ todo, index }) => {
+        const li = document.createElement("li");
+        li.className = "todo-item";
+
+        // 編集中の場合
+        if (editingIndex === index) {
+          li.appendChild(createEditArea(index));
+          todoList.appendChild(li);
+          return;
+        }
+
+        // タスクのメイン部分
+        const main = document.createElement("div");
+        main.className = "todo-main";
+
+        // チェックボックス
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.completed;
+        checkbox.setAttribute(
+          "aria-label",
+          todo.text + " を完了にする"
+        );
+
+        checkbox.addEventListener("change", () => {
+          todo.completed = checkbox.checked;
+
+          // チェックを付けたときだけファンファーレ
+          if (todo.completed) {
+            playVictorySound();
+          }
+
+          saveTodos();
+          renderTodos();
+        });
+
+        // タスクの内容
+        const content = document.createElement("div");
+        content.className = "todo-content";
+
+        const text = document.createElement("span");
+        text.className = "todo-text";
+        text.textContent = todo.text;
+
+        if (todo.completed) {
+          text.classList.add("completed");
+        } else if (isOverdue(todo)) {
+          text.classList.add("overdue");
+        }
+
+        content.appendChild(text);
+
+        // 情報タグ
+        const meta = document.createElement("div");
+        meta.className = "todo-meta";
+
+        // 優先度
+        const priorityTag = document.createElement("span");
+        priorityTag.className = "tag";
+
+        if (todo.priority === "high") {
+          priorityTag.textContent = "優先度：高";
+          priorityTag.classList.add("priority-high");
+        } else if (todo.priority === "low") {
+          priorityTag.textContent = "優先度：低";
+          priorityTag.classList.add("priority-low");
+        } else {
+          priorityTag.textContent = "優先度：中";
+          priorityTag.classList.add("priority-medium");
+        }
+
+        meta.appendChild(priorityTag);
+
+        // カテゴリー
+        const categoryTag = document.createElement("span");
+        categoryTag.className = "tag";
+        categoryTag.textContent = "📁 " + todo.category;
+
+        meta.appendChild(categoryTag);
+
+        // 期限
+        if (todo.deadline) {
+          const deadlineTag = document.createElement("span");
+          deadlineTag.className = "tag";
+
+          if (isOverdue(todo)) {
+            deadlineTag.textContent =
+              "⚠ 期限切れ：" + formatDate(todo.deadline);
+            deadlineTag.classList.add("deadline-overdue");
+          } else {
+            deadlineTag.textContent =
+              "期限：" + formatDate(todo.deadline);
+          }
+
+          meta.appendChild(deadlineTag);
+        }
+
+        content.appendChild(meta);
+
+        main.appendChild(checkbox);
+        main.appendChild(content);
+
+        // 編集・削除ボタン
+        const actions = document.createElement("div");
+        actions.className = "todo-actions";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "edit-button";
+        editButton.textContent = "編集";
+        editButton.setAttribute(
+          "aria-label",
+          todo.text + " を編集"
+        );
+
+        editButton.addEventListener("click", () => {
+          editingIndex = index;
+          renderTodos();
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "削除";
+        deleteButton.setAttribute(
+          "aria-label",
+          todo.text + " を削除"
+        );
+
+        deleteButton.addEventListener("click", () => {
+          deleteTodo(index);
+        });
+
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+
+        li.appendChild(main);
+        li.appendChild(actions);
+
+        todoList.appendChild(li);
+      });
+    }
+
+    // =====================================
+    // 最初の読み込み
+    // =====================================
+
+    loadTodos();
+    renderTodos();
+    updateMuteButton();
+
+  </script>
+
+</body>
+</html>
