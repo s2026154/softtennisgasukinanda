@@ -7,7 +7,6 @@
   <title>ToDoリスト</title>
 
   <style>
-    /* ページ全体 */
     * {
       box-sizing: border-box;
     }
@@ -76,7 +75,7 @@
       font-size: 12px;
     }
 
-    /* アプリ本体 */
+    /* ToDoアプリ本体 */
     .container {
       width: 100%;
       max-width: 520px;
@@ -93,7 +92,6 @@
       text-align: center;
     }
 
-    /* 入力エリア */
     .form-area {
       display: flex;
       flex-direction: column;
@@ -145,7 +143,6 @@
       gap: 10px;
     }
 
-    /* 件数表示 */
     #todo-count {
       margin: 20px 0 12px;
       color: #666;
@@ -163,7 +160,7 @@
       flex: 1;
       min-height: 40px;
       padding: 8px 5px;
-      background: #eeeeee;
+      background: #eee;
       color: #555;
       font-size: 13px;
     }
@@ -222,7 +219,6 @@
       font-weight: bold;
     }
 
-    /* タスク情報 */
     .todo-meta {
       display: flex;
       flex-wrap: wrap;
@@ -263,7 +259,6 @@
       font-weight: bold;
     }
 
-    /* 操作ボタン */
     .todo-actions {
       display: flex;
       gap: 6px;
@@ -282,19 +277,10 @@
       background: #42a5f5;
     }
 
-    .edit-button:hover {
-      background: #1e88e5;
-    }
-
     .delete-button {
       background: #ef5350;
     }
 
-    .delete-button:hover {
-      background: #d32f2f;
-    }
-
-    /* 編集エリア */
     .edit-area {
       display: flex;
       flex-direction: column;
@@ -332,7 +318,6 @@
       background: #888;
     }
 
-    /* 空のときの表示 */
     #empty-message {
       padding: 22px 5px;
       color: #999;
@@ -340,7 +325,198 @@
       font-size: 14px;
     }
 
-    /* スマートフォン対応 */
+    /* =====================================
+       ゲーム用モーダル
+    ===================================== */
+
+    .game-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    .game-modal.show {
+      display: flex;
+    }
+
+    .game-window {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      padding: 20px;
+      border: 2px solid #00e5ff;
+      border-radius: 15px;
+      background: #101321;
+      color: #fff;
+      box-shadow:
+        0 0 18px rgba(0, 229, 255, 0.25),
+        0 0 40px rgba(0, 229, 255, 0.12);
+      text-align: center;
+    }
+
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .game-header h2 {
+      margin: 0;
+      color: #00e5ff;
+      font-size: 23px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #00e5ff88;
+    }
+
+    #close-game {
+      padding: 8px 12px;
+      background: #ff4569;
+      color: white;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .game-description {
+      margin: 8px 0 14px;
+      color: #b9c4dc;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .game-stats {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 12px 0;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .game-stats strong {
+      color: #ffe45e;
+      font-size: 19px;
+    }
+
+    .game-canvas-wrap {
+      width: 100%;
+      overflow: hidden;
+      border: 2px solid #33415c;
+      border-radius: 8px;
+      background: #050812;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+
+    .game-status {
+      min-height: 25px;
+      margin: 12px 0;
+      color: #ffe45e;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .game-start-button {
+      min-width: 150px;
+      padding: 11px 20px;
+      background: #00d9a6;
+      color: #07131a;
+      font-weight: bold;
+      font-size: 15px;
+      box-shadow: 0 0 12px #00d9a655;
+    }
+
+    .game-start-button:hover {
+      background: #5bffcf;
+    }
+
+    /* スマホ用ゲーム操作ボタン */
+    .game-controls {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .game-controls.visible {
+      display: flex;
+    }
+
+    .control-button {
+      width: 62px;
+      height: 54px;
+      border: 1px solid #00e5ff;
+      border-radius: 12px;
+      background: #1b2942;
+      color: #fff;
+      font-size: 23px;
+      font-weight: bold;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .control-button:active {
+      background: #007f91;
+    }
+
+    .snake-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      grid-template-rows: repeat(2, 54px);
+      gap: 6px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .snake-controls .up {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .snake-controls .left {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .snake-controls .down {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .snake-controls .right {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .breakout-controls {
+      gap: 20px;
+    }
+
+    .breakout-controls .control-button {
+      width: 90px;
+    }
+
+    .game-help {
+      margin: 12px 0 0;
+      color: #91a0bd;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
     @media (max-width: 420px) {
       .sound-panel {
         gap: 5px;
@@ -357,6 +533,14 @@
 
       .filter-button {
         font-size: 12px;
+      }
+
+      .game-window {
+        padding: 13px;
+      }
+
+      .game-header h2 {
+        font-size: 19px;
       }
     }
   </style>
@@ -428,10 +612,8 @@
         <label for="deadline-input">期限（任意）</label>
         <input type="date" id="deadline-input">
       </div>
-
     </section>
 
-    <!-- 件数 -->
     <p id="todo-count" hidden aria-live="polite"></p>
 
     <!-- 表示切り替え -->
@@ -441,35 +623,87 @@
         type="button"
         data-filter="all"
         aria-pressed="true"
-      >
-        すべて
-      </button>
+      >すべて</button>
 
       <button
         class="filter-button"
         type="button"
         data-filter="unfinished"
         aria-pressed="false"
-      >
-        未完了
-      </button>
+      >未完了</button>
 
       <button
         class="filter-button"
         type="button"
         data-filter="completed"
         aria-pressed="false"
-      >
-        完了済み
-      </button>
+      >完了済み</button>
     </div>
 
-    <!-- タスク一覧 -->
     <ul id="todo-list" aria-label="タスク一覧"></ul>
-
     <p id="empty-message">やることはまだありません！</p>
-
   </main>
+
+  <!-- =====================================
+       ゲーム用モーダル
+  ====================================== -->
+
+  <div
+    id="game-modal"
+    class="game-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="game-title"
+    aria-hidden="true"
+  >
+    <div class="game-window">
+
+      <div class="game-header">
+        <h2 id="game-title">RETRO GAME</h2>
+        <button id="close-game" type="button">閉じる ✕</button>
+      </div>
+
+      <p id="game-description" class="game-description"></p>
+
+      <div class="game-stats">
+        <span> SCORE: <strong id="game-score">0</strong></span>
+        <span id="life-area"> LIFE: <strong id="game-lives">3</strong></span>
+      </div>
+
+      <div class="game-canvas-wrap">
+        <canvas
+          id="game-canvas"
+          width="480"
+          height="360"
+          aria-label="ゲーム画面"
+        ></canvas>
+      </div>
+
+      <p id="game-status" class="game-status" aria-live="polite">
+        STARTボタンを押してね！
+      </p>
+
+      <button id="game-start" class="game-start-button" type="button">
+        ゲーム開始
+      </button>
+
+      <!-- スネーク用操作ボタン -->
+      <div id="snake-controls" class="snake-controls game-controls">
+        <button class="control-button up" data-direction="up" aria-label="上">↑</button>
+        <button class="control-button left" data-direction="left" aria-label="左">←</button>
+        <button class="control-button down" data-direction="down" aria-label="下">↓</button>
+        <button class="control-button right" data-direction="right" aria-label="右">→</button>
+      </div>
+
+      <!-- ブロック崩し用操作ボタン -->
+      <div id="breakout-controls" class="breakout-controls game-controls">
+        <button class="control-button" data-move="-1" aria-label="左に移動">◀ 左</button>
+        <button class="control-button" data-move="1" aria-label="右に移動">右 ▶</button>
+      </div>
+
+      <p id="game-help" class="game-help"></p>
+    </div>
+  </div>
 
   <script>
     // =====================================
@@ -492,6 +726,23 @@
 
     const filterButtons = document.querySelectorAll(".filter-button");
 
+    // ゲーム用の要素
+    const gameModal = document.getElementById("game-modal");
+    const gameTitle = document.getElementById("game-title");
+    const gameDescription = document.getElementById("game-description");
+    const gameCanvas = document.getElementById("game-canvas");
+    const ctx = gameCanvas.getContext("2d");
+    const gameScore = document.getElementById("game-score");
+    const gameLives = document.getElementById("game-lives");
+    const lifeArea = document.getElementById("life-area");
+    const gameStatus = document.getElementById("game-status");
+    const gameStartButton = document.getElementById("game-start");
+    const closeGameButton = document.getElementById("close-game");
+    const gameHelp = document.getElementById("game-help");
+
+    const snakeControls = document.getElementById("snake-controls");
+    const breakoutControls = document.getElementById("breakout-controls");
+
     // =====================================
     // 音声の設定
     // =====================================
@@ -501,7 +752,6 @@
     let isMuted = false;
     let volume = 0.6;
 
-    // 音声を準備する
     function prepareAudio() {
       if (!audioContext) {
         const AudioContextClass =
@@ -523,7 +773,6 @@
       return true;
     }
 
-    // 音量を反映する
     function updateVolume() {
       if (masterGain && audioContext) {
         masterGain.gain.setTargetAtTime(
@@ -534,24 +783,20 @@
       }
     }
 
-    // 消音ボタンの表示を更新
     function updateMuteButton() {
       muteButton.textContent = isMuted ? "🔇 消音中" : "🔊 消音";
       muteButton.setAttribute("aria-pressed", String(isMuted));
     }
 
-    // 音量バーを操作したとき
     volumeSlider.addEventListener("input", () => {
       volume = Number(volumeSlider.value) / 100;
       volumeValue.textContent = volumeSlider.value + "%";
-
       isMuted = volume === 0;
 
       updateMuteButton();
       updateVolume();
     });
 
-    // 消音・消音解除
     muteButton.addEventListener("click", () => {
       isMuted = !isMuted;
 
@@ -565,7 +810,6 @@
       updateVolume();
     });
 
-    // 音を鳴らす共通関数
     function playTone(frequency, duration, type = "sine", delay = 0) {
       if (isMuted || volume === 0) return;
       if (!prepareAudio()) return;
@@ -592,17 +836,15 @@
       oscillator.stop(startTime + duration + 0.03);
     }
 
-    // ボタン音
     function playButtonSound() {
       playTone(650, 0.07, "sine");
     }
 
-    // 文字入力音「ピッ♪」
+    // 文字を入力するたびに「ピッ♪」
     function playTypingSound() {
       playTone(880, 0.06, "sine");
     }
 
-    // 完了時のファンファーレ
     function playVictorySound() {
       playTone(523, 0.35, "triangle", 0);
       playTone(659, 0.35, "triangle", 0.18);
@@ -610,7 +852,7 @@
       playTone(1046, 0.9, "triangle", 0.58);
     }
 
-    // ボタンを押したときに効果音
+    // ボタン操作時の効果音
     document.addEventListener("pointerdown", (event) => {
       const button = event.target.closest("button");
 
@@ -619,7 +861,6 @@
       }
     });
 
-    // キーボード操作でもボタン音を鳴らす
     document.addEventListener("keydown", (event) => {
       if (
         (event.key === "Enter" || event.key === " ") &&
@@ -630,22 +871,18 @@
       }
     });
 
+    todoInput.addEventListener("input", playTypingSound);
+
     // =====================================
-    // タスクデータ
+    // ToDoデータの保存と読み込み
     // =====================================
 
     let todos = [];
-
-    // 現在の表示フィルター
     let currentFilter = "all";
-
-    // 編集中のタスク番号
     let editingIndex = null;
 
-    // 優先度の一覧
     const validPriorities = ["high", "medium", "low"];
 
-    // カテゴリーの一覧
     const validCategories = [
       "学校",
       "勉強",
@@ -654,11 +891,6 @@
       "その他"
     ];
 
-    // =====================================
-    // 保存と読み込み
-    // =====================================
-
-    // タスクを保存
     function saveTodos() {
       try {
         localStorage.setItem("myTodos", JSON.stringify(todos));
@@ -667,7 +899,7 @@
       }
     }
 
-    // 古い形式のタスクにも対応して読み込む
+    // 古い形式のタスクにも対応
     function loadTodos() {
       try {
         const savedTodos = localStorage.getItem("myTodos");
@@ -685,23 +917,16 @@
         }
 
         todos = parsedTodos
-          .filter(todo =>
-            todo &&
-            typeof todo.text === "string"
-          )
+          .filter(todo => todo && typeof todo.text === "string")
           .map(todo => ({
             text: todo.text,
             completed: todo.completed === true,
-
-            // 新しい項目がない古いデータには初期値を設定
             priority: validPriorities.includes(todo.priority)
               ? todo.priority
               : "medium",
-
             category: validCategories.includes(todo.category)
               ? todo.category
               : "その他",
-
             deadline:
               typeof todo.deadline === "string" &&
               /^\d{4}-\d{2}-\d{2}$/.test(todo.deadline)
@@ -715,11 +940,6 @@
       }
     }
 
-    // =====================================
-    // 日付の処理
-    // =====================================
-
-    // 今日の日付を取得（端末のローカル日付）
     function getTodayString() {
       const today = new Date();
 
@@ -730,7 +950,6 @@
       return `${year}-${month}-${day}`;
     }
 
-    // 日付を見やすい形式にする
     function formatDate(dateString) {
       if (!dateString) return "";
 
@@ -738,7 +957,6 @@
       return `${Number(parts[0])}年${Number(parts[1])}月${Number(parts[2])}日`;
     }
 
-    // 期限切れかどうかを調べる
     function isOverdue(todo) {
       return (
         todo.deadline !== "" &&
@@ -748,18 +966,27 @@
     }
 
     // =====================================
-    // タスクの追加
+    // ToDoの追加
     // =====================================
 
     function addTodo() {
       const text = todoInput.value.trim();
 
-      // 空欄や空白だけの入力は追加しない
       if (text === "") {
         todoInput.focus();
         return;
       }
 
+      // 隠しコマンドを確認（大文字・小文字を区別しない）
+      const command = text.toLowerCase();
+
+      if (command === "snake" || command === "breakout") {
+        todoInput.value = "";
+        openGame(command);
+        return;
+      }
+
+      // 通常のタスクを追加
       todos.push({
         text: text,
         completed: false,
@@ -780,23 +1007,16 @@
       todoInput.focus();
     }
 
-    // 追加ボタン
     addButton.addEventListener("click", addTodo);
 
-    // Enterキーでも追加
     todoInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         addTodo();
       }
     });
 
-    // 入力音
-    todoInput.addEventListener("input", () => {
-      playTypingSound();
-    });
-
     // =====================================
-    // タスクの削除
+    // ToDoの削除
     // =====================================
 
     function deleteTodo(index) {
@@ -813,17 +1033,15 @@
     }
 
     // =====================================
-    // タスクの編集
+    // ToDoの編集
     // =====================================
 
-    // 編集画面を作る
     function createEditArea(index) {
       const todo = todos[index];
 
       const area = document.createElement("div");
       area.className = "edit-area";
 
-      // タスク名
       const textLabel = document.createElement("label");
       textLabel.textContent = "タスク名";
 
@@ -832,33 +1050,28 @@
       textInput.maxLength = 100;
       textInput.value = todo.text;
       textInput.setAttribute("aria-label", "タスク名を編集");
-
       textLabel.appendChild(textInput);
 
-      // 優先度
       const priorityLabel = document.createElement("label");
       priorityLabel.textContent = "優先度";
 
       const prioritySelect = document.createElement("select");
       prioritySelect.setAttribute("aria-label", "優先度を編集");
 
-      const priorityOptions = [
+      [
         { value: "high", text: "高" },
         { value: "medium", text: "中" },
         { value: "low", text: "低" }
-      ];
-
-      priorityOptions.forEach(option => {
-        const element = document.createElement("option");
-        element.value = option.value;
-        element.textContent = option.text;
-        prioritySelect.appendChild(element);
+      ].forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.text;
+        prioritySelect.appendChild(option);
       });
 
       prioritySelect.value = todo.priority;
       priorityLabel.appendChild(prioritySelect);
 
-      // カテゴリー
       const categoryLabel = document.createElement("label");
       categoryLabel.textContent = "カテゴリー";
 
@@ -875,18 +1088,15 @@
       categorySelect.value = todo.category;
       categoryLabel.appendChild(categorySelect);
 
-      // 期限
       const deadlineLabel = document.createElement("label");
       deadlineLabel.textContent = "期限（任意）";
 
-      const deadlineInputEdit = document.createElement("input");
-      deadlineInputEdit.type = "date";
-      deadlineInputEdit.value = todo.deadline;
-      deadlineInputEdit.setAttribute("aria-label", "期限を編集");
+      const deadlineEdit = document.createElement("input");
+      deadlineEdit.type = "date";
+      deadlineEdit.value = todo.deadline;
+      deadlineEdit.setAttribute("aria-label", "期限を編集");
+      deadlineLabel.appendChild(deadlineEdit);
 
-      deadlineLabel.appendChild(deadlineInputEdit);
-
-      // 保存・キャンセルボタン
       const buttons = document.createElement("div");
       buttons.className = "edit-buttons";
 
@@ -900,7 +1110,6 @@
       cancelButton.className = "cancel-button";
       cancelButton.textContent = "キャンセル";
 
-      // 保存処理
       function saveEdit() {
         const newText = textInput.value.trim();
 
@@ -918,23 +1127,20 @@
           text: newText,
           priority: prioritySelect.value,
           category: categorySelect.value,
-          deadline: deadlineInputEdit.value
+          deadline: deadlineEdit.value
         };
 
         editingIndex = null;
-
         saveTodos();
         renderTodos();
       }
 
-      // 空欄チェックを解除
       textInput.addEventListener("input", () => {
         textInput.setCustomValidity("");
       });
 
       saveButton.addEventListener("click", saveEdit);
 
-      // Enterキーで保存
       textInput.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {
           saveEdit();
@@ -946,7 +1152,6 @@
         }
       });
 
-      // キャンセル
       cancelButton.addEventListener("click", () => {
         editingIndex = null;
         renderTodos();
@@ -961,7 +1166,6 @@
       area.appendChild(deadlineLabel);
       area.appendChild(buttons);
 
-      // 編集開始時にタスク名へフォーカス
       setTimeout(() => textInput.focus(), 0);
 
       return area;
@@ -975,7 +1179,6 @@
       button.addEventListener("click", () => {
         currentFilter = button.dataset.filter;
 
-        // 選択中のボタンを見た目と属性で示す
         filterButtons.forEach(item => {
           const selected = item.dataset.filter === currentFilter;
 
@@ -989,13 +1192,12 @@
     });
 
     // =====================================
-    // タスク一覧の表示
+    // ToDo一覧の表示
     // =====================================
 
     function renderTodos() {
       todoList.replaceChildren();
 
-      // 未完了件数
       const unfinishedCount = todos.filter(
         todo => !todo.completed
       ).length;
@@ -1008,7 +1210,6 @@
           `残り ${unfinishedCount} 件 / 全 ${todos.length} 件`;
       }
 
-      // 表示フィルター
       const visibleTodos = todos
         .map((todo, index) => ({ todo, index }))
         .filter(({ todo }) => {
@@ -1023,7 +1224,6 @@
           return true;
         });
 
-      // 表示するタスクがない場合
       if (visibleTodos.length === 0) {
         emptyMessage.hidden = false;
 
@@ -1031,32 +1231,26 @@
           emptyMessage.textContent = "やることはまだありません！";
         } else if (currentFilter === "unfinished") {
           emptyMessage.textContent = "未完了のタスクはありません！";
-        } else if (currentFilter === "completed") {
-          emptyMessage.textContent = "完了済みのタスクはありません！";
         } else {
-          emptyMessage.textContent = "表示できるタスクがありません。";
+          emptyMessage.textContent = "完了済みのタスクはありません！";
         }
       } else {
         emptyMessage.hidden = true;
       }
 
-      // 各タスクを作成
       visibleTodos.forEach(({ todo, index }) => {
         const li = document.createElement("li");
         li.className = "todo-item";
 
-        // 編集中の場合
         if (editingIndex === index) {
           li.appendChild(createEditArea(index));
           todoList.appendChild(li);
           return;
         }
 
-        // タスクのメイン部分
         const main = document.createElement("div");
         main.className = "todo-main";
 
-        // チェックボックス
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.checked = todo.completed;
@@ -1068,7 +1262,6 @@
         checkbox.addEventListener("change", () => {
           todo.completed = checkbox.checked;
 
-          // チェックを付けたときだけファンファーレ
           if (todo.completed) {
             playVictorySound();
           }
@@ -1077,7 +1270,6 @@
           renderTodos();
         });
 
-        // タスクの内容
         const content = document.createElement("div");
         content.className = "todo-content";
 
@@ -1093,11 +1285,9 @@
 
         content.appendChild(text);
 
-        // 情報タグ
         const meta = document.createElement("div");
         meta.className = "todo-meta";
 
-        // 優先度
         const priorityTag = document.createElement("span");
         priorityTag.className = "tag";
 
@@ -1114,14 +1304,11 @@
 
         meta.appendChild(priorityTag);
 
-        // カテゴリー
         const categoryTag = document.createElement("span");
         categoryTag.className = "tag";
         categoryTag.textContent = "📁 " + todo.category;
-
         meta.appendChild(categoryTag);
 
-        // 期限
         if (todo.deadline) {
           const deadlineTag = document.createElement("span");
           deadlineTag.className = "tag";
@@ -1143,7 +1330,6 @@
         main.appendChild(checkbox);
         main.appendChild(content);
 
-        // 編集・削除ボタン
         const actions = document.createElement("div");
         actions.className = "todo-actions";
 
@@ -1151,10 +1337,7 @@
         editButton.type = "button";
         editButton.className = "edit-button";
         editButton.textContent = "編集";
-        editButton.setAttribute(
-          "aria-label",
-          todo.text + " を編集"
-        );
+        editButton.setAttribute("aria-label", todo.text + " を編集");
 
         editButton.addEventListener("click", () => {
           editingIndex = index;
@@ -1165,10 +1348,7 @@
         deleteButton.type = "button";
         deleteButton.className = "delete-button";
         deleteButton.textContent = "削除";
-        deleteButton.setAttribute(
-          "aria-label",
-          todo.text + " を削除"
-        );
+        deleteButton.setAttribute("aria-label", todo.text + " を削除");
 
         deleteButton.addEventListener("click", () => {
           deleteTodo(index);
@@ -1183,6 +1363,780 @@
         todoList.appendChild(li);
       });
     }
+
+    // =====================================
+    // ゲーム共通の設定
+    // =====================================
+
+    let currentGame = null;
+    let gameRunning = false;
+    let gameEnded = false;
+    let animationId = null;
+    let gameScoreValue = 0;
+
+    const canvasWidth = gameCanvas.width;
+    const canvasHeight = gameCanvas.height;
+
+    // ゲームを開く
+    function openGame(gameName) {
+      stopGame();
+
+      currentGame = gameName;
+      gameEnded = false;
+      gameScoreValue = 0;
+
+      gameModal.classList.add("show");
+      gameModal.setAttribute("aria-hidden", "false");
+
+      if (gameName === "snake") {
+        gameTitle.textContent = "🐍 SNAKE";
+        gameDescription.textContent =
+          "ヘビを動かしてエサを食べよう！壁や自分の体に当たるとゲームオーバー。";
+
+        lifeArea.style.display = "none";
+        snakeControls.classList.add("visible");
+        breakoutControls.classList.remove("visible");
+
+        gameHelp.textContent =
+          "PC：矢印キーで移動 ／ スマホ：画面の方向ボタンで移動";
+
+      } else {
+        gameTitle.textContent = "🧱 BREAKOUT";
+        gameDescription.textContent =
+          "パドルでボールを跳ね返して、すべてのブロックを消そう！";
+
+        lifeArea.style.display = "inline";
+        snakeControls.classList.remove("visible");
+        breakoutControls.classList.add("visible");
+
+        gameHelp.textContent =
+          "PC：左右の矢印キー ／ スマホ：左右のボタンを押して移動";
+      }
+
+      gameScore.textContent = "0";
+      gameLives.textContent = "3";
+      gameStatus.textContent = "STARTボタンを押してね！";
+      gameStartButton.textContent = "ゲーム開始";
+
+      drawGameBackground();
+
+      closeGameButton.focus();
+    }
+
+    // ゲームを閉じる・停止する
+    function stopGame() {
+      gameRunning = false;
+      gameStartButton.disabled = false;
+
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+
+      breakoutKeys.left = false;
+      breakoutKeys.right = false;
+      breakoutButtonDirection = 0;
+    }
+
+    function closeGame() {
+      stopGame();
+
+      currentGame = null;
+      gameEnded = false;
+
+      gameModal.classList.remove("show");
+      gameModal.setAttribute("aria-hidden", "true");
+
+      todoInput.focus();
+    }
+
+    closeGameButton.addEventListener("click", closeGame);
+
+    // モーダルの外側をクリックしても閉じる
+    gameModal.addEventListener("click", (event) => {
+      if (event.target === gameModal) {
+        closeGame();
+      }
+    });
+
+    // Escキーで閉じる
+    document.addEventListener("keydown", (event) => {
+      if (
+        gameModal.classList.contains("show") &&
+        event.key === "Escape"
+      ) {
+        closeGame();
+      }
+    });
+
+    // ゲームの開始・リトライ
+    gameStartButton.addEventListener("click", () => {
+      if (currentGame === "snake") {
+        startSnake();
+      } else if (currentGame === "breakout") {
+        startBreakout();
+      }
+    });
+
+    function updateGameScore(score) {
+      gameScoreValue = score;
+      gameScore.textContent = String(score);
+    }
+
+    function drawGameBackground(gridSize = 0) {
+      ctx.fillStyle = "#050812";
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+      if (gridSize > 0) {
+        // SNAKE用：交互に色を変えたマス目を描画する
+        for (let row = 0; row < canvasHeight / gridSize; row++) {
+          for (let col = 0; col < canvasWidth / gridSize; col++) {
+            ctx.fillStyle = (row + col) % 2 === 0
+              ? "#091426"
+              : "#0c1a30";
+            ctx.fillRect(
+              col * gridSize,
+              row * gridSize,
+              gridSize,
+              gridSize
+            );
+          }
+        }
+
+        // マス目の境界線を明るい青色で描画する
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(75, 145, 210, 0.42)";
+        ctx.lineWidth = 1;
+
+        for (let x = 0; x <= canvasWidth; x += gridSize) {
+          ctx.moveTo(x + 0.5, 0);
+          ctx.lineTo(x + 0.5, canvasHeight);
+        }
+
+        for (let y = 0; y <= canvasHeight; y += gridSize) {
+          ctx.moveTo(0, y + 0.5);
+          ctx.lineTo(canvasWidth, y + 0.5);
+        }
+
+        ctx.stroke();
+
+        // 外周も少し明るくして盤面の範囲を分かりやすくする
+        ctx.strokeStyle = "rgba(100, 180, 255, 0.7)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(1, 1, canvasWidth - 2, canvasHeight - 2);
+        ctx.restore();
+        return;
+      }
+
+      // BREAKOUT用の背景ドット
+      ctx.fillStyle = "#17213a";
+
+      for (let x = 10; x < canvasWidth; x += 24) {
+        for (let y = 10; y < canvasHeight; y += 24) {
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+    }
+
+    // =====================================
+    // SNAKE
+    // =====================================
+
+    const snakeGridSize = 20;
+    const snakeColumns = canvasWidth / snakeGridSize;
+    const snakeRows = canvasHeight / snakeGridSize;
+
+    let snakeBody = [];
+    let snakeDirection = { x: 1, y: 0 };
+    let nextSnakeDirection = { x: 1, y: 0 };
+    let snakeFood = { x: 10, y: 8 };
+    let snakeLastMove = 0;
+    let snakeScore = 0;
+
+    // エサを置く
+    function placeSnakeFood() {
+      let position;
+      let valid = false;
+
+      while (!valid) {
+        position = {
+          x: Math.floor(Math.random() * snakeColumns),
+          y: Math.floor(Math.random() * snakeRows)
+        };
+
+        valid = !snakeBody.some(
+          part => part.x === position.x && part.y === position.y
+        );
+      }
+
+      snakeFood = position;
+    }
+
+    // スネークの初期化
+    function resetSnake() {
+      snakeBody = [
+        { x: 6, y: 8 },
+        { x: 5, y: 8 },
+        { x: 4, y: 8 }
+      ];
+
+      snakeDirection = { x: 1, y: 0 };
+      nextSnakeDirection = { x: 1, y: 0 };
+
+      snakeScore = 0;
+      snakeLastMove = 0;
+
+      updateGameScore(0);
+      placeSnakeFood();
+      drawSnake();
+    }
+
+    // 方向を変更
+    function changeSnakeDirection(direction) {
+      if (!gameRunning || currentGame !== "snake") return;
+
+      const directions = {
+        up: { x: 0, y: -1 },
+        down: { x: 0, y: 1 },
+        left: { x: -1, y: 0 },
+        right: { x: 1, y: 0 }
+      };
+
+      const next = directions[direction];
+      if (!next) return;
+
+      // 反対方向への移動は禁止
+      if (
+        next.x === -snakeDirection.x &&
+        next.y === -snakeDirection.y
+      ) {
+        return;
+      }
+
+      nextSnakeDirection = next;
+    }
+
+    // スネークを描画
+    function drawSnake() {
+      // 背景を先に描き、その上にエサとヘビを重ねる
+      drawGameBackground(snakeGridSize);
+
+      // エサ
+      ctx.fillStyle = "#ff4d79";
+      ctx.shadowColor = "#ff4d79";
+      ctx.shadowBlur = 12;
+      ctx.fillRect(
+        snakeFood.x * snakeGridSize + 3,
+        snakeFood.y * snakeGridSize + 3,
+        snakeGridSize - 6,
+        snakeGridSize - 6
+      );
+      ctx.shadowBlur = 0;
+
+      // ヘビ
+      snakeBody.forEach((part, index) => {
+        ctx.fillStyle = index === 0 ? "#00ffc3" : "#00a887";
+        ctx.shadowColor = "#00ffc3";
+        ctx.shadowBlur = index === 0 ? 10 : 3;
+
+        ctx.fillRect(
+          part.x * snakeGridSize + 2,
+          part.y * snakeGridSize + 2,
+          snakeGridSize - 4,
+          snakeGridSize - 4
+        );
+      });
+
+      ctx.shadowBlur = 0;
+    }
+
+    // ゲームオーバー
+    function endSnake() {
+      stopGame();
+      gameEnded = true;
+      gameStatus.textContent = "GAME OVER！もう一度挑戦しよう！";
+      gameStartButton.textContent = "リトライ";
+    }
+
+    // スネークの1ステップ
+    function updateSnake() {
+      snakeDirection = nextSnakeDirection;
+
+      const head = {
+        x: snakeBody[0].x + snakeDirection.x,
+        y: snakeBody[0].y + snakeDirection.y
+      };
+
+      // 壁にぶつかった
+      if (
+        head.x < 0 ||
+        head.x >= snakeColumns ||
+        head.y < 0 ||
+        head.y >= snakeRows
+      ) {
+        endSnake();
+        return;
+      }
+
+      const eating = (
+        head.x === snakeFood.x &&
+        head.y === snakeFood.y
+      );
+
+      // 食べない場合は最後の体を移動前に除外する
+      const collisionBody = eating
+        ? snakeBody
+        : snakeBody.slice(0, -1);
+
+      // 自分の体にぶつかった
+      if (collisionBody.some(
+        part => part.x === head.x && part.y === head.y
+      )) {
+        endSnake();
+        return;
+      }
+
+      snakeBody.unshift(head);
+
+      if (eating) {
+        snakeScore += 10;
+        updateGameScore(snakeScore);
+        placeSnakeFood();
+        playTone(1046, 0.1, "sine");
+      } else {
+        snakeBody.pop();
+      }
+
+      drawSnake();
+    }
+
+    // スネークのゲームループ
+    function snakeLoop(timestamp) {
+      if (!gameRunning || currentGame !== "snake") return;
+
+      if (timestamp - snakeLastMove >= 115) {
+        snakeLastMove = timestamp;
+        updateSnake();
+      }
+
+      if (gameRunning) {
+        animationId = requestAnimationFrame(snakeLoop);
+      }
+    }
+
+    // スネーク開始
+    function startSnake() {
+      stopGame();
+
+      gameEnded = false;
+      gameRunning = true;
+
+      resetSnake();
+
+      gameStatus.textContent = "エサを食べよう！";
+      gameStartButton.textContent = "プレイ中…";
+      gameStartButton.disabled = true;
+
+      animationId = requestAnimationFrame(snakeLoop);
+    }
+
+    // スネーク操作ボタン
+    snakeControls.querySelectorAll("[data-direction]").forEach(button => {
+      button.addEventListener("click", () => {
+        changeSnakeDirection(button.dataset.direction);
+      });
+    });
+
+    // =====================================
+    // BREAKOUT
+    // =====================================
+
+    const breakoutKeys = {
+      left: false,
+      right: false
+    };
+
+    let breakoutButtonDirection = 0;
+
+    const breakout = {
+      paddle: {
+        x: 190,
+        y: 330,
+        width: 100,
+        height: 12,
+        speed: 6
+      },
+
+      ball: {
+        x: 240,
+        y: 285,
+        radius: 7,
+        dx: 3,
+        dy: -3
+      },
+
+      bricks: [],
+      score: 0,
+      lives: 3
+    };
+
+    // ブロックを作る
+    function createBricks() {
+      breakout.bricks = [];
+
+      const rows = 4;
+      const columns = 8;
+      const brickWidth = 48;
+      const brickHeight = 17;
+      const gap = 8;
+      const startX = 24;
+      const startY = 45;
+
+      const colors = [
+        "#ff4d79",
+        "#ff9f43",
+        "#ffe45e",
+        "#00e5ff"
+      ];
+
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < columns; col++) {
+          breakout.bricks.push({
+            x: startX + col * (brickWidth + gap),
+            y: startY + row * (brickHeight + gap),
+            width: brickWidth,
+            height: brickHeight,
+            color: colors[row],
+            alive: true
+          });
+        }
+      }
+    }
+
+    // ボールを初期位置に戻す
+    function resetBreakoutBall() {
+      breakout.ball.x = breakout.paddle.x +
+        breakout.paddle.width / 2;
+
+      breakout.ball.y = 285;
+      breakout.ball.dx = Math.random() > 0.5 ? 3 : -3;
+      breakout.ball.dy = -3.2;
+    }
+
+    // ブロック崩し初期化
+    function resetBreakout() {
+      breakout.paddle.x = 190;
+      breakout.score = 0;
+      breakout.lives = 3;
+
+      createBricks();
+      resetBreakoutBall();
+
+      updateGameScore(0);
+      gameLives.textContent = "3";
+
+      drawBreakout();
+    }
+
+    // ブロック崩しの描画
+    function drawBreakout() {
+      drawGameBackground();
+
+      // ブロック
+      breakout.bricks.forEach(brick => {
+        if (!brick.alive) return;
+
+        ctx.fillStyle = brick.color;
+        ctx.shadowColor = brick.color;
+        ctx.shadowBlur = 8;
+
+        ctx.fillRect(
+          brick.x,
+          brick.y,
+          brick.width,
+          brick.height
+        );
+      });
+
+      ctx.shadowBlur = 0;
+
+      // パドル
+      ctx.fillStyle = "#00e5ff";
+      ctx.shadowColor = "#00e5ff";
+      ctx.shadowBlur = 12;
+
+      ctx.fillRect(
+        breakout.paddle.x,
+        breakout.paddle.y,
+        breakout.paddle.width,
+        breakout.paddle.height
+      );
+
+      // ボール
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "#ffffff";
+      ctx.shadowBlur = 10;
+
+      ctx.beginPath();
+      ctx.arc(
+        breakout.ball.x,
+        breakout.ball.y,
+        breakout.ball.radius,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+    }
+
+    // ブロック崩し終了
+    function endBreakout(message) {
+      stopGame();
+      gameEnded = true;
+      gameStatus.textContent = message;
+      gameStartButton.textContent = "リトライ";
+    }
+
+    // ボールとブロックの当たり判定
+    function checkBrickCollision() {
+      const ball = breakout.ball;
+
+      for (const brick of breakout.bricks) {
+        if (!brick.alive) continue;
+
+        const hit =
+          ball.x + ball.radius > brick.x &&
+          ball.x - ball.radius < brick.x + brick.width &&
+          ball.y + ball.radius > brick.y &&
+          ball.y - ball.radius < brick.y + brick.height;
+
+        if (hit) {
+          brick.alive = false;
+          ball.dy *= -1;
+
+          breakout.score += 10;
+          updateGameScore(breakout.score);
+
+          playTone(740, 0.06, "square");
+
+          // 全ブロックを消したか確認
+          const remaining = breakout.bricks.some(
+            item => item.alive
+          );
+
+          if (!remaining) {
+            drawBreakout();
+            endBreakout("CLEAR！おめでとう！");
+          }
+
+          return;
+        }
+      }
+    }
+
+    // ブロック崩しの更新
+    function updateBreakout() {
+      const paddle = breakout.paddle;
+      const ball = breakout.ball;
+
+      // パドルの移動
+      let move = 0;
+
+      if (breakoutKeys.left) move -= 1;
+      if (breakoutKeys.right) move += 1;
+
+      if (breakoutButtonDirection !== 0) {
+        move = breakoutButtonDirection;
+      }
+
+      paddle.x += move * paddle.speed;
+
+      if (paddle.x < 0) {
+        paddle.x = 0;
+      }
+
+      if (paddle.x + paddle.width > canvasWidth) {
+        paddle.x = canvasWidth - paddle.width;
+      }
+
+      // ボールの移動
+      ball.x += ball.dx;
+      ball.y += ball.dy;
+
+      // 左右の壁
+      if (ball.x - ball.radius <= 0) {
+        ball.x = ball.radius;
+        ball.dx = Math.abs(ball.dx);
+      }
+
+      if (ball.x + ball.radius >= canvasWidth) {
+        ball.x = canvasWidth - ball.radius;
+        ball.dx = -Math.abs(ball.dx);
+      }
+
+      // 上の壁
+      if (ball.y - ball.radius <= 0) {
+        ball.y = ball.radius;
+        ball.dy = Math.abs(ball.dy);
+      }
+
+      // パドルとの衝突
+      const hitsPaddle =
+        ball.dy > 0 &&
+        ball.y + ball.radius >= paddle.y &&
+        ball.y - ball.radius <= paddle.y + paddle.height &&
+        ball.x >= paddle.x &&
+        ball.x <= paddle.x + paddle.width;
+
+      if (hitsPaddle) {
+        ball.dy = -Math.abs(ball.dy);
+
+        // 当たった位置によって跳ね返る方向を変える
+        const hitPosition =
+          (ball.x - (paddle.x + paddle.width / 2)) /
+          (paddle.width / 2);
+
+        ball.dx = hitPosition * 4.5;
+
+        playTone(500, 0.05, "sine");
+      }
+
+      // ブロックとの衝突
+      checkBrickCollision();
+
+      if (!gameRunning) return;
+
+      // ボールを落とした
+      if (ball.y - ball.radius > canvasHeight) {
+        breakout.lives--;
+        gameLives.textContent = String(breakout.lives);
+
+        if (breakout.lives <= 0) {
+          drawBreakout();
+          endBreakout("GAME OVER！また挑戦しよう！");
+          return;
+        }
+
+        resetBreakoutBall();
+        gameStatus.textContent = "ボールを落とした！残りライフ " +
+          breakout.lives;
+      }
+
+      drawBreakout();
+    }
+
+    // ブロック崩しのループ
+    function breakoutLoop() {
+      if (!gameRunning || currentGame !== "breakout") return;
+
+      updateBreakout();
+
+      if (gameRunning) {
+        animationId = requestAnimationFrame(breakoutLoop);
+      }
+    }
+
+    // ブロック崩し開始
+    function startBreakout() {
+      stopGame();
+
+      gameEnded = false;
+      gameRunning = true;
+
+      breakoutKeys.left = false;
+      breakoutKeys.right = false;
+      breakoutButtonDirection = 0;
+
+      resetBreakout();
+
+      gameStatus.textContent = "ボールを落とさないように！";
+      gameStartButton.textContent = "プレイ中…";
+      gameStartButton.disabled = true;
+
+      animationId = requestAnimationFrame(breakoutLoop);
+    }
+
+    // =====================================
+    // ゲームのキーボード操作
+    // =====================================
+
+    document.addEventListener("keydown", (event) => {
+      if (!gameModal.classList.contains("show")) return;
+
+      // スネークの操作
+      if (currentGame === "snake") {
+        const keyMap = {
+          ArrowUp: "up",
+          ArrowDown: "down",
+          ArrowLeft: "left",
+          ArrowRight: "right"
+        };
+
+        if (keyMap[event.key]) {
+          event.preventDefault();
+          changeSnakeDirection(keyMap[event.key]);
+        }
+
+        return;
+      }
+
+      // ブロック崩しの操作
+      if (currentGame === "breakout") {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          breakoutKeys.left = true;
+        }
+
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          breakoutKeys.right = true;
+        }
+      }
+    });
+
+    document.addEventListener("keyup", (event) => {
+      if (currentGame !== "breakout") return;
+
+      if (event.key === "ArrowLeft") {
+        breakoutKeys.left = false;
+      }
+
+      if (event.key === "ArrowRight") {
+        breakoutKeys.right = false;
+      }
+    });
+
+    // =====================================
+    // スマホ用ブロック崩し操作
+    // =====================================
+
+    breakoutControls.querySelectorAll("[data-move]").forEach(button => {
+      const direction = Number(button.dataset.move);
+
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+
+        if (!gameRunning || currentGame !== "breakout") return;
+
+        breakoutButtonDirection = direction;
+
+        if (button.setPointerCapture) {
+          button.setPointerCapture(event.pointerId);
+        }
+      });
+
+      function stopMoving() {
+        if (breakoutButtonDirection === direction) {
+          breakoutButtonDirection = 0;
+        }
+      }
+
+      button.addEventListener("pointerup", stopMoving);
+      button.addEventListener("pointercancel", stopMoving);
+      button.addEventListener("lostpointercapture", stopMoving);
+    });
 
     // =====================================
     // 最初の読み込み
